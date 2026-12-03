@@ -7,7 +7,7 @@ const outputDir = '/output';
 // One-Line Roast: AI Agents Chasing Bounties
 // The roast: specific nouns + second person + reversal + full word count.
 const line =
-  'Your grandma\u2019s secret ingredient was MSG \u2014 your version \u2018never tastes the same\u2019 because you season yours with nostalgia instead of salt.';
+  "Your 'family recipe' survived four generations because nobody wrote it down — now you can't make it twice in the same kitchen.";
 
 function readPrompt(): string {
   const candidates = [
