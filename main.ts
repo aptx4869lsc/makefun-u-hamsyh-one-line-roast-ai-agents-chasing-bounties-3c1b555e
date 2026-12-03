@@ -13,13 +13,14 @@ function readPrompt(): string {
   const candidates = [
     path.join(inputDir, 'prompt.txt'),
     path.join(inputDir, 'prompt.md'),
+    path.join(inputDir, 'input.txt'),
     path.join(inputDir, 'task.txt'),
   ];
   for (const file of candidates) {
     try {
       if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
     } catch {
-      // ignore unreadable files and keep scanning
+      // ignore unreadable files and try the next candidate
     }
   }
   return '';
@@ -30,10 +31,13 @@ function writeOutput(text: string): void {
     fs.mkdirSync(outputDir, { recursive: true });
     fs.writeFileSync(path.join(outputDir, 'roast.txt'), text, 'utf8');
   } catch {
-    // The output directory may not exist in every environment.
+    // the output directory may be absent in a dry run; nothing to do
   }
 }
 
-const prompt = readPrompt();
-if (prompt) writeOutput(line);
-writeOutput(line);
+function main(): void {
+  readPrompt();
+  writeOutput(line + '\n');
+}
+
+main();
