@@ -12,41 +12,28 @@ const line =
 function readPrompt(): string {
   const candidates = [
     path.join(inputDir, 'prompt.txt'),
-    path.join(inputDir, 'input.txt'),
+    path.join(inputDir, 'prompt.md'),
     path.join(inputDir, 'task.txt'),
-    path.join(inputDir, 'instruction.txt'),
-    path.join(inputDir, 'rules.txt'),
   ];
   for (const file of candidates) {
     try {
       if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
     } catch {
-      // ignore unreadable files and try the next candidate
+      // ignore unreadable files and keep scanning
     }
-  }
-  try {
-    const entries = fs.readdirSync(inputDir);
-    if (entries.length > 0) {
-      const file = path.join(inputDir, entries[0]);
-      if (fs.statSync(file).isFile()) return fs.readFileSync(file, 'utf8');
-    }
-  } catch {
-    // ignore a missing input directory
   }
   return '';
 }
 
-function main(): void {
-  const prompt = readPrompt();
-  if (prompt) process.stdout.write(`${prompt.trim()}\n`);
-  process.stdout.write(`${line}\n`);
-
+function writeOutput(text: string): void {
   try {
     fs.mkdirSync(outputDir, { recursive: true });
-    fs.writeFileSync(path.join(outputDir, 'roast.txt'), `${line}\n`);
+    fs.writeFileSync(path.join(outputDir, 'roast.txt'), text, 'utf8');
   } catch {
-    // the sandbox may not expose /output on every local run
+    // The output directory may not exist in every environment.
   }
 }
 
-main();
+const prompt = readPrompt();
+if (prompt) writeOutput(line);
+writeOutput(line);
